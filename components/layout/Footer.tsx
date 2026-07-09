@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#020817] border-t border-white/[0.06] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
             <Link href="/" className="flex items-center gap-2 font-bold text-xl mb-3">
               <Zap className="text-[#2563EB]" size={22} fill="#2563EB" />
@@ -24,9 +24,29 @@ export default function Footer() {
             <div className="flex flex-col gap-3">
               {[
                 { href: '/services', label: 'Services' },
+                { href: '/ai-systems', label: 'AI Systems' },
                 { href: '/portfolio', label: 'Portfolio' },
                 { href: '/about', label: 'About' },
                 { href: '/contact', label: 'Contact' },
+              ].map((l) => (
+                <Link key={l.href} href={l.href} className="text-white/60 hover:text-white transition-colors text-sm">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-sm uppercase tracking-widest text-[#2563EB] mb-4">AI Systems</h3>
+            <div className="flex flex-col gap-3">
+              {[
+                { href: '/ai-systems/chat-agent', label: 'AI Chat Agent' },
+                { href: '/ai-systems/voice-receptionist', label: 'AI Voice Receptionist' },
+                { href: '/ai-systems/lead-automation', label: 'Lead Rescue Automation' },
+                { href: '/for/dentists', label: 'For Dentists' },
+                { href: '/for/contractors', label: 'For Contractors' },
+                { href: '/for/salons', label: 'For Salons & Spas' },
+                { href: '/for/real-estate', label: 'For Real Estate' },
               ].map((l) => (
                 <Link key={l.href} href={l.href} className="text-white/60 hover:text-white transition-colors text-sm">
                   {l.label}
