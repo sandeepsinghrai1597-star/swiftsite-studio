@@ -11,6 +11,18 @@ type Chip = { label: string; intent: string }
 
 type BotTurn = { replies: string[]; chips: Chip[] }
 
+// When NEXT_PUBLIC_CHAT_LIVE === 'true' (and /api/chat is wired to n8n), the
+// demo becomes a real agent: free-text goes to the live pipeline. Otherwise the
+// deterministic scripted demo below runs, unchanged.
+const LIVE = process.env.NEXT_PUBLIC_CHAT_LIVE === 'true'
+
+const LIVE_WELCOME: BotTurn = {
+  replies: [
+    "Hi! 👋 I'm a live AI assistant. Ask me anything about the business and I'll answer in real time — pricing, availability, or booking.",
+  ],
+  chips: [],
+}
+
 const WELCOME: BotTurn = {
   replies: [
     "Hi! 👋 I'm the Bright Dental Co. assistant. I can book appointments, answer pricing questions, or take a message — even when the office is closed. What can I do for you?",
@@ -192,13 +204,45 @@ export default function DemoChat() {
     setBusy(false)
   }, [blip])
 
+  // Live mode: send the visitor's message to the real agent via /api/chat.
+  const callLiveAgent = useCallback(async (text: string) => {
+    setBusy(true)
+    setChips([])
+    setTyping(true)
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!aliveRef.current) return
+      setTyping(false)
+      const reply =
+        res.ok && data?.reply
+          ? data.reply
+          : "Sorry — I couldn't reach the assistant just now. Please try again, or leave your details and the team will follow up."
+      setMessages((m) => [...m, { id: ++idRef.current, from: 'bot', text: reply }])
+      blip()
+    } catch {
+      if (!aliveRef.current) return
+      setTyping(false)
+      setMessages((m) => [
+        ...m,
+        { id: ++idRef.current, from: 'bot', text: 'Sorry — connection issue. Please try again in a moment.' },
+      ])
+    } finally {
+      if (aliveRef.current) setBusy(false)
+    }
+  }, [blip])
+
   // Opening message (and replay on reset)
   useEffect(() => {
     aliveRef.current = true
     setMessages([])
     setChips([])
     setAwaitingMessage(false)
-    const t = setTimeout(() => playBot(WELCOME), 400)
+    const t = setTimeout(() => playBot(LIVE ? LIVE_WELCOME : WELCOME), 400)
     return () => {
       aliveRef.current = false
       clearTimeout(t)
@@ -223,6 +267,11 @@ export default function DemoChat() {
     const text = input.trim()
     if (!text || busy) return
     setInput('')
+    if (LIVE) {
+      setMessages((m) => [...m, { id: ++idRef.current, from: 'user', text }])
+      void callLiveAgent(text)
+      return
+    }
     if (awaitingMessage) {
       setAwaitingMessage(false)
       setMessages((m) => [...m, { id: ++idRef.current, from: 'user', text }])
@@ -250,7 +299,7 @@ export default function DemoChat() {
         </div>
         <div className="flex items-center gap-1">
           <span className="text-[10px] font-black uppercase tracking-[0.15em] text-white/30 border border-white/10 rounded-full px-2.5 py-1 mr-1">
-            Live demo
+            {LIVE ? 'Live agent' : 'Live demo'}
           </span>
           <button
             type="button"
@@ -342,7 +391,9 @@ export default function DemoChat() {
       </form>
 
       <p className="text-center text-white/20 text-[10px] pb-2.5 px-4">
-        Scripted demo for a fictional clinic — your agent gets trained on your real business.
+        {LIVE
+          ? 'Connected to a live AI agent — answers in real time from its trained knowledge base.'
+          : 'Scripted demo for a fictional clinic — your agent gets trained on your real business.'}
       </p>
     </div>
   )

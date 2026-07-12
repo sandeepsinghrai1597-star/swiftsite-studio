@@ -32,7 +32,7 @@ export default function CTASection() {
             </h2>
 
             <p className="text-white/40 text-lg mb-10 max-w-lg mx-auto">
-              Join 50+ businesses who chose SwiftSite Studio. We reply to every quote within 24 hours.
+              Be one of my first clients — and get founder-level attention for it. I reply to every message within 24 hours, usually much faster.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">

@@ -1,0 +1,57 @@
+=== SIMULATED WHATSAPP CONVERSATION (real engine execution) ===
+
+PATIENT: Hi
+BOT:     Namaste! 🙏 Welcome to *PearlCare Dental Clinic*.
+         Main aapki kaise madad kar sakta hoon?
+         
+         1️⃣ Appointment book karein
+         2️⃣ Timings & address
+         3️⃣ Services & charges
+         
+         Bas number ya apna sawaal type karein.
+
+PATIENT: kya aap log Sunday ko khulte ho?
+BOT:     [→ Gemini Flash FAQ branch would answer this, then re-show menu]
+
+PATIENT: 1
+BOT:     Great! 😊 Appointment ke liye aapka *naam* bata dijiye?
+
+PATIENT: Rohit Verma
+BOT:     Thank you Rohit Verma! Kis cheez ke liye appointment chahiye?
+         
+         1️⃣ Cleaning / Scaling
+         2️⃣ Root Canal (RCT)
+         3️⃣ Braces & Aligners
+         4️⃣ Teeth Whitening
+         5️⃣ Implants
+         6️⃣ Kids Dentistry
+         
+         Number ya naam type karein (pain/emergency ho toh "pain" likhein).
+
+PATIENT: daant mein bahut dard hai
+BOT:     ⚠️ Pain ke case mein hum aaj hi dekhne ki koshish karenge. Kaunsa din aur time aapko suit karega? (jaise: "kal shaam 5 baje" ya "Saturday morning")
+         Clinic timings: Mon–Sat, 10am–8pm (Sunday closed)
+
+PATIENT: aaj shaam 6 baje
+BOT:     Perfect! Confirm kar dijiye:
+         
+         👤 Naam: *Rohit Verma*
+         🦷 Treatment: *EMERGENCY - tooth pain*
+         🗓 Time: *aaj shaam 6 baje*
+         
+         Sahi hai? *Yes* type karein, ya *change* likhein.
+
+PATIENT: yes
+BOT:     ✅ Booking request mil gayi, Rohit Verma!
+         Hamari team jaldi hi call/WhatsApp karke time *confirm* karegi.
+         
+         PearlCare Dental Clinic chunne ke liye dhanyawad! 🙏
+
+--- OWNER WHATSAPP ALERT (auto-sent) ---
+🔔 *New booking request*
+👤 Rohit Verma
+📞 +91 98765 11111
+🦷 EMERGENCY - tooth pain
+🗓 aaj shaam 6 baje
+Reply to patient to confirm the slot.
+

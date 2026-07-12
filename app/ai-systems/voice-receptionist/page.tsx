@@ -4,7 +4,8 @@ import { ArrowRight, Check, X } from 'lucide-react'
 import MissedRevenueCalculator from '@/components/ai/MissedRevenueCalculator'
 import FAQList from '@/components/ai/FAQList'
 import CTASection from '@/components/home/CTASection'
-import { AI_SERVICES, TODO_PAYPAL_LINK } from '@/lib/ai-systems'
+import { AI_SERVICES } from '@/lib/ai-systems'
+import PaymentButtons from '@/components/ui/PaymentButtons'
 
 const service = AI_SERVICES.find((s) => s.slug === 'voice-receptionist')!
 const ACCENT = '#06B6D4'
@@ -339,13 +340,7 @@ export default function VoiceReceptionistPage() {
                 </li>
               ))}
             </ul>
-            {/* TODO_PAYPAL_LINK: replace with real PayPal URL */}
-            <a
-              href={TODO_PAYPAL_LINK}
-              className="block text-center py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] mb-3 bg-[#FFC439] hover:bg-[#f0b72e] text-[#003087]"
-            >
-              Pay {service.deposit} Deposit via PayPal
-            </a>
+            <PaymentButtons deposit={service.deposit} note={`${service.name} deposit`} />
             <Link href="/contact" className="block text-center text-white/50 hover:text-white text-sm font-semibold transition-colors py-2">
               Or start with a free call &rarr;
             </Link>

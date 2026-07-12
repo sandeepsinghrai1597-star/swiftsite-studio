@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
-import { Zap, Mail } from 'lucide-react'
-import { SITE_CONFIG } from '@/lib/config'
+import { Zap, Mail, MessageCircle } from 'lucide-react'
+import { SITE_CONFIG, getWhatsAppLink } from '@/lib/config'
 import CalendlyButton from '@/components/ui/CalendlyButton'
 
 export default function Footer() {
@@ -61,6 +61,16 @@ export default function Footer() {
               <a href={`mailto:${SITE_CONFIG.email}`} className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm">
                 <Mail size={16} /> {SITE_CONFIG.email}
               </a>
+              {getWhatsAppLink() && (
+                <a
+                  href={getWhatsAppLink()!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm"
+                >
+                  <MessageCircle size={16} /> WhatsApp us
+                </a>
+              )}
               <CalendlyButton
                 label="Book a free call"
                 className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm bg-transparent border-0 p-0 cursor-pointer text-left"

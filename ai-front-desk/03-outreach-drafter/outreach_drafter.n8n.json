@@ -1,0 +1,153 @@
+{
+  "name": "AI Front Desk - 3 Outreach Drafter",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "30 21 * * *" }
+          ]
+        }
+      },
+      "id": "c3000001-0000-4000-8000-000000000001",
+      "name": "Daily 21:30 IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-560, 0]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "filtersUI": {
+          "values": [
+            { "lookupColumn": "status", "lookupValue": "new" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3000001-0000-4000-8000-000000000002",
+      "name": "Read New Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [-340, 0],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Take top 5 highest-score leads per day (protects reply-handling time: 20-25 hrs/week budget).\nconst items = $input.all().sort((a, b) => (b.json.score || 0) - (a.json.score || 0)).slice(0, 5);\nreturn items;"
+      },
+      "id": "c3000001-0000-4000-8000-000000000003",
+      "name": "Top 5 by Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-120, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-api-key", "value": "={{ $env.ANTHROPIC_API_KEY }}" },
+            { "name": "anthropic-version", "value": "2023-06-01" },
+            { "name": "content-type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 300, system: 'You draft first-touch WhatsApp messages from Sandeep of SwiftSite Studio to Indian clinic/salon owners, selling an AI Front Desk (WhatsApp assistant + phone AI receptionist that catches missed calls and books appointments, INR 15,000 setup + INR 7,000/month - but NEVER mention price in the first message). Rules: Hinglish, warm, respectful (use ji), under 75 words, mention the clinic BY NAME, open with their SPECIFIC pain from the reason field (social proof of their own reviews if relevant), one soft CTA: offer to send a 1-minute demo they can try. No links, no hard sell, no emojis except max one. Output ONLY the message text, nothing else. Example -> Lead: {name: Smile Dental, reason: reviews mention unanswered calls} -> Namaste Doctor sahab, main Sandeep, SwiftSite Studio se. Smile Dental ke Google reviews mein maine dekha kuch patients ka call miss ho gaya tha - har missed call ek naya patient hota hai. Humne ek AI receptionist banaya hai jo aapke clinic ke liye 24x7 call aur WhatsApp attend karta hai aur appointment khud book kar leta hai. Ek 1-minute ka demo bhejun? Aap khud try kar sakte hain.', messages: [{ role: 'user', content: `Lead: ${JSON.stringify({ name: $json.name, niche: $json.niche, city: $json.city, reason: $json.reason })}` }] }) }}",
+        "options": {}
+      },
+      "id": "c3000001-0000-4000-8000-000000000004",
+      "name": "Claude Drafts Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [100, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Attach draft to lead row; mark status=drafted. You send MANUALLY from WhatsApp Business app.\nconst leads = $('Top 5 by Score').all();\nconst out = [];\nfor (let i = 0; i < $input.all().length; i++) {\n  const draft = ($input.all()[i].json.content?.[0]?.text || '').trim();\n  const lead = leads[i]?.json ?? {};\n  out.push({ json: { ...lead, draft, status: 'drafted', drafted_at: new Date().toISOString().slice(0, 10) } });\n}\nreturn out;"
+      },
+      "id": "c3000001-0000-4000-8000-000000000005",
+      "name": "Attach Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [320, 0]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["phone"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "c3000001-0000-4000-8000-000000000006",
+      "name": "Write Drafts Back",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [540, 0],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "={{ '5 outreach drafts ready in the Leads sheet. Review and send from WhatsApp Business:\\n\\n' + $input.all().map(i => '\\u2022 ' + i.json.name + ' (' + i.json.city + ')').join('\\n') }}",
+        "additionalFields": {}
+      },
+      "id": "c3000001-0000-4000-8000-000000000007",
+      "name": "Telegram: Drafts Ready",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [760, 0],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 21:30 IST": { "main": [[{ "node": "Read New Leads", "type": "main", "index": 0 }]] },
+    "Read New Leads": { "main": [[{ "node": "Top 5 by Score", "type": "main", "index": 0 }]] },
+    "Top 5 by Score": { "main": [[{ "node": "Claude Drafts Message", "type": "main", "index": 0 }]] },
+    "Claude Drafts Message": { "main": [[{ "node": "Attach Draft", "type": "main", "index": 0 }]] },
+    "Attach Draft": { "main": [[{ "node": "Write Drafts Back", "type": "main", "index": 0 }]] },
+    "Write Drafts Back": { "main": [[{ "node": "Telegram: Drafts Ready", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata" },
+  "pinData": {}
+}

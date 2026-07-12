@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
+import { buildUpiLink } from '@/lib/payments'
 
 type Plan = {
   name: string; price: string; tagline: string; cta: string
@@ -80,7 +81,9 @@ export default function PricingPanels() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
-          {plans.map((plan, i) => (
+          {plans.map((plan, i) => {
+            const upi = buildUpiLink(`${plan.name} deposit`)
+            return (
             <motion.div
               key={plan.name}
               initial={{ opacity: 0, y: 30 }}
@@ -145,9 +148,19 @@ export default function PricingPanels() {
                 >
                   Pay {plan.deposit} Deposit via PayPal
                 </a>
+
+                {upi && (
+                  <a
+                    href={upi}
+                    className="block text-center py-3 mt-3 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] border border-white/15 hover:border-white/30 text-white/80 hover:text-white hover:bg-white/5"
+                  >
+                    Pay via UPI · India
+                  </a>
+                )}
               </div>
             </motion.div>
-          ))}
+            )
+          })}
         </div>
 
         <p className="text-center text-white/30 text-sm mt-8">

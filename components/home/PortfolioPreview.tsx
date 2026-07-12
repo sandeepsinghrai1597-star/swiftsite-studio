@@ -12,8 +12,9 @@ export default function PortfolioPreview() {
     <section className="bg-white py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <SectionLabel>Our Work</SectionLabel>
-          <h2 className="text-4xl font-bold text-[#0A0F2C] mb-2">Clean designs built for real businesses</h2>
+          <SectionLabel>Concept Builds</SectionLabel>
+          <h2 className="text-4xl font-bold text-[#0A0F2C] mb-2">The kind of site you&rsquo;ll get</h2>
+          <p className="text-[#64748B] max-w-xl mx-auto mt-3">Concept designs across the industries we build for — so you can see the quality and style before you commit.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">

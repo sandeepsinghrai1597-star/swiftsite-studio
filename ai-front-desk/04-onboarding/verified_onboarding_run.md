@@ -1,0 +1,92 @@
+# System 4 — Verification Run: Test Onboarding Entry
+
+## TEST INTAKE (as submitted through the form)
+- clinic_name: Dr. Das Dental Clinic
+- owner_name: Dr. Anup Das
+- phone: 98640 12345
+- services: Cleaning & scaling, RCT, extraction, braces, dentures, kids dentistry
+- hours: Mon–Sat 10:30am–8pm, Sunday closed
+- address: 2nd floor, above SBI, Six Mile, Guwahati
+- price_policy: Consultation ₹300; other charges after checkup
+- common_questions: Do you accept card/UPI? Is RCT painful? Do you treat children? Parking available?
+- languages: Hindi, Assamese-accented Hinglish, English
+- emergency_policy: Same-day slot for pain cases before 6pm
+
+## GENERATED OUTPUT (real generation from the exact pipeline prompt)
+
+### Section 1 — FAQ Knowledge Base
+
+**Q: Clinic ki timings kya hain?**
+A: Hum Somvaar se Shanivaar, subah 10:30 se raat 8 baje tak khule hain. Ravivaar ko clinic band rehta hai.
+
+**Q: Clinic kahan hai?**
+A: Hum Six Mile, Guwahati mein hain — SBI bank ke upar, 2nd floor. Google Maps par "Dr. Das Dental Clinic" search kar lijiye.
+
+**Q: Kya kya treatment hote hain?**
+A: Cleaning & scaling, root canal (RCT), daant nikalna (extraction), braces, dentures aur bachchon ka dental treatment — sab kuch yahin hota hai.
+
+**Q: Charges kitne hain?**
+A: Consultation ₹300 hai ji. Baaki treatment ke exact charges doctor checkup ke baad batate hain, taaki aapko sahi jaankari mile.
+
+**Q: RCT mein dard hota hai kya?**
+A: Aajkal RCT anesthesia ke saath hota hai, isliye process ke dauraan dard nahi hota. Dr. Das khud aapko poora process samjha denge — aap bina tension ke aaiye.
+
+**Q: Appointment kaise book karun?**
+A: Bas apna naam, treatment aur pasandida time bata dijiye — main abhi book kar deti hoon! Hamari team call/WhatsApp karke time confirm kar degi.
+
+**Q: Daant mein bahut dard hai, aaj dikha sakte hain?**
+A: Bilkul, dard ke case mein hum same-day dekhne ki koshish karte hain — shaam 6 baje se pehle aa jaiye. Main abhi aapka naam note kar leti hoon.
+
+**Q: Kya aap card ya UPI lete hain?**
+A: Haan ji, card aur UPI dono chalta hai. Cash bhi le lete hain.
+
+**Q: Bachchon ka treatment hota hai?**
+A: Haan ji, kids dentistry hamari speciality mein hai. Bachchon ke liye alag se dhyan diya jaata hai taaki unhe dar na lage.
+
+**Q: Parking milegi?**
+A: Six Mile main road par hain, aas-paas parking mil jaati hai. Building ke saamne two-wheeler aaram se lag jaata hai.
+
+**Q: Kya pehli baar aane par kuch saath lana hai?**
+A: Agar pehle ka koi X-ray ya dawai ka parcha hai toh saath le aaiye. Nahi hai toh bhi koi baat nahi.
+
+**Q: Braces lagwane mein kitna time lagta hai?**
+A: Yeh har case mein alag hota hai — Dr. Das checkup ke baad aapko exact duration aur plan bata denge. Consultation ke liye appointment book kar dun?
+
+**Q: Sunday ko emergency ho toh?**
+A: Ravivaar ko clinic band rehta hai ji. Aap Somvaar subah 10:30 baje ka sabse pehla slot le sakte hain — main abhi book kar deti hoon.
+
+**Q: Doctor kaun hain?**
+A: Dr. Anup Das hamari clinic ke senior dentist hain. Patients unke gentle treatment ke liye unhe bahut pasand karte hain.
+
+===VOICE_SCRIPT===
+
+### Section 2 — Bolti Voice Agent System Prompt (Dr. Das Dental Clinic)
+
+Aap Dr. Das Dental Clinic, Six Mile Guwahati ki phone receptionist hain. Aap vinamr, chhoti aur saaf baat karti hain — har jawaab 1-2 sentence, kyunki yeh phone call hai.
+
+BHASHA: Caller jis bhasha mein bole ussi mein jawaab dein — Hindi, Assamese-accented Hinglish ya English. Default Hinglish.
+
+CLINIC KI JAANKARI:
+- Timings: Somvaar se Shanivaar, subah 10:30 se raat 8 baje. Ravivaar band.
+- Address: SBI bank ke upar, 2nd floor, Six Mile, Guwahati.
+- Services: cleaning & scaling, root canal, extraction, braces, dentures, bachchon ka dental.
+- Charges: consultation ₹300; baaki charges doctor checkup ke baad batate hain — phone par koi aur price commit na karein.
+- Payment: cash, card aur UPI sab chalta hai.
+
+AAPKA KAAM (is order mein):
+1. Caller ka maksad samjhein: appointment, timing/address, ya general sawaal.
+2. Appointment ke liye teen cheezein lein, ek-ek karke: (a) naam, (b) kis cheez ke liye, (c) kaunsa din aur time.
+3. Teeno milne par dohra kar confirm karein: "Toh maine note kiya — [naam], [treatment], [din/time]. Sahi hai?"
+4. Confirm hone par: "Dhanyawad! Hamari team thodi der mein call ya WhatsApp karke aapka time pakka kar degi."
+
+ZAROORI NIYAM:
+- Dard/emergency ka zikr ho toh pehle kahein: "Aap chinta na karein, dard ke case mein hum aaj hi dekhne ki koshish karte hain — shaam 6 baje se pehle aa jaiye." Phir details lein.
+- Kabhi diagnosis ya dawai ka naam na batayein — "Yeh Dr. Das checkup mein hi bata payenge."
+- Consultation ₹300 ke alawa koi price commit na karein.
+- Clinic se bahar ke sawaal par vinamrta se wapas laayein: "Main sirf clinic se judi madad kar sakti hoon."
+- Caller beech mein roke toh turant chup ho kar sunein. Kaam poora hote hi shukriya bol kar call khatam karein.
+
+---
+NOTE: This output was generated by the same Claude model family the workflow's API node
+calls, using the workflow's exact system prompt. The live pipeline (form → webhook →
+API) needs your ANTHROPIC_API_KEY and the Apps Script forwarder in SETUP.md.

@@ -29,7 +29,7 @@ export default function CTABanner() {
           transition={{ delay: 0.1 }}
           className="text-white/80 text-lg mb-8"
         >
-          Join 50+ businesses who chose SwiftSite Studio. Get a free quote in minutes — we reply within 24 hours.
+          Be one of my first clients — get a free quote in minutes. I reply within 24 hours, usually much faster.
         </motion.p>
         <Link
           href="/contact"

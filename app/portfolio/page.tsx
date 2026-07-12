@@ -19,13 +19,13 @@ export default function PortfolioPage() {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(37,99,235,0.12) 0%, transparent 70%)' }} />
         <div className="relative max-w-3xl mx-auto px-4 text-center">
-          <p className="text-[#2563EB] text-xs font-bold uppercase tracking-[0.2em] mb-4">Our Work</p>
+          <p className="text-[#2563EB] text-xs font-bold uppercase tracking-[0.2em] mb-4">Concept Builds</p>
           <h1 className="text-5xl sm:text-6xl font-black text-white tracking-tight mb-5 leading-[1.05]">
-            Real Sites.<br />
-            <span className="bg-gradient-to-r from-[#2563EB] to-[#06B6D4] bg-clip-text text-transparent">Real Results.</span>
+            See the quality<br />
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#06B6D4] bg-clip-text text-transparent">before you commit.</span>
           </h1>
           <p className="text-white/40 text-lg">
-            Every project below is a real business website we built from scratch — no templates, no stock imagery.
+            These are concept builds — original designs across the industries we work in, made to show our range. No templates, no stock imagery. Your site is built from scratch for your business.
           </p>
         </div>
       </section>

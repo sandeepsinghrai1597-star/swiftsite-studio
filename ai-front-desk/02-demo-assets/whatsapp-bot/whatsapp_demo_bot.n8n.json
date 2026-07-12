@@ -1,0 +1,198 @@
+{
+  "name": "AI Front Desk - 2 WhatsApp Demo Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "wa-demo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000001",
+      "name": "Meta Verify (GET)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-680, -160],
+      "webhookId": "wa-demo-verify"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000002",
+      "name": "Echo hub.challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [-460, -160]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wa-demo",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000003",
+      "name": "WhatsApp Message In (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-680, 120],
+      "webhookId": "wa-demo-messages"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract message + run the deterministic booking engine. Session per phone in staticData.\nconst body = $input.first().json.body || $input.first().json;\nconst msg = body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0];\nif (!msg || msg.type !== 'text') { return []; } // ignore status callbacks / non-text\nconst from = msg.from;\nconst text = msg.text?.body || '';\n\nconst CLINIC = {\n  name: 'PearlCare Dental Clinic',\n  hours: 'Mon\\u2013Sat, 10am\\u20138pm (Sunday closed)',\n  services: ['Cleaning / Scaling', 'Root Canal (RCT)', 'Braces & Aligners', 'Teeth Whitening', 'Implants', 'Kids Dentistry'],\n  ownerNotifyNumber: '91XXXXXXXXXX'\n};\n\nfunction handleMessage(session, text) {\n  const t = (text || '').trim();\n  const lower = t.toLowerCase();\n  const s = { ...session };\n  const menu = `Namaste! \\ud83d\\ude4f Welcome to *${CLINIC.name}*.\\nMain aapki kaise madad kar sakta hoon?\\n\\n1\\ufe0f\\u20e3 Appointment book karein\\n2\\ufe0f\\u20e3 Timings & address\\n3\\ufe0f\\u20e3 Services & charges\\n\\nBas number ya apna sawaal type karein.`;\n  if (/^(hi|hello|hey|namaste|menu|start)\\b/i.test(lower) && s.state !== 'confirm') {\n    return { reply: menu, session: { state: 'menu' }, needsLLM: false, bookingComplete: false };\n  }\n  if (/(timing|hours|address|kab khula|khulte|open)/i.test(lower)) {\n    return { reply: `\\ud83d\\udd50 *${CLINIC.name}* timings: ${CLINIC.hours}.\\n\\nAppointment book karna ho toh *1* type karein.`, session: s, needsLLM: false, bookingComplete: false };\n  }\n  switch (s.state) {\n    case undefined:\n    case 'menu': {\n      if (lower === '1' || /book|appointment|milna/i.test(lower)) {\n        return { reply: 'Great! \\ud83d\\ude0a Appointment ke liye aapka *naam* bata dijiye?', session: { state: 'ask_name' }, needsLLM: false, bookingComplete: false };\n      }\n      if (lower === '2') {\n        return { reply: `\\ud83d\\udd50 Timings: ${CLINIC.hours}.\\n\\nBook karne ke liye *1* type karein.`, session: s, needsLLM: false, bookingComplete: false };\n      }\n      if (lower === '3') {\n        return { reply: `\\ud83e\\uddb7 Hamari services:\\n${CLINIC.services.map(x => '\\u2022 ' + x).join('\\n')}\\n\\nExact charges checkup ke baad doctor batayenge. Appointment ke liye *1* type karein.`, session: s, needsLLM: false, bookingComplete: false };\n      }\n      return { reply: null, session: s, needsLLM: true, bookingComplete: false };\n    }\n    case 'ask_name': {\n      if (t.length < 2) return { reply: 'Apna naam type kar dijiye \\ud83d\\ude42', session: s, needsLLM: false, bookingComplete: false };\n      s.name = t; s.state = 'ask_treatment';\n      return { reply: `Thank you ${s.name}! Kis cheez ke liye appointment chahiye?\\n\\n${CLINIC.services.map((x, i) => `${i + 1}\\ufe0f\\u20e3 ${x}`).join('\\n')}\\n\\nNumber ya naam type karein (pain/emergency ho toh \"pain\" likhein).`, session: s, needsLLM: false, bookingComplete: false };\n    }\n    case 'ask_treatment': {\n      const idx = parseInt(lower, 10);\n      if (/pain|dard|emergency/i.test(lower)) { s.treatment = 'EMERGENCY - tooth pain'; }\n      else if (idx >= 1 && idx <= CLINIC.services.length) { s.treatment = CLINIC.services[idx - 1]; }\n      else { s.treatment = t; }\n      s.state = 'ask_slot';\n      const urgent = s.treatment.startsWith('EMERGENCY') ? '\\u26a0\\ufe0f Pain ke case mein hum aaj hi dekhne ki koshish karenge. ' : '';\n      return { reply: `${urgent}Kaunsa din aur time aapko suit karega? (jaise: \"kal shaam 5 baje\" ya \"Saturday morning\")\\nClinic timings: ${CLINIC.hours}`, session: s, needsLLM: false, bookingComplete: false };\n    }\n    case 'ask_slot': {\n      s.slot = t; s.state = 'confirm';\n      return { reply: `Perfect! Confirm kar dijiye:\\n\\n\\ud83d\\udc64 Naam: *${s.name}*\\n\\ud83e\\uddb7 Treatment: *${s.treatment}*\\n\\ud83d\\uddd3 Time: *${s.slot}*\\n\\nSahi hai? *Yes* type karein, ya *change* likhein.`, session: s, needsLLM: false, bookingComplete: false };\n    }\n    case 'confirm': {\n      if (/^(yes|haan|ha|ok|confirm|y)\\b/i.test(lower)) {\n        const done = { ...s, state: 'done' };\n        return { reply: `\\u2705 Booking request mil gayi, ${s.name}!\\nHamari team jaldi hi call/WhatsApp karke time *confirm* karegi.\\n\\n${CLINIC.name} chunne ke liye dhanyawad! \\ud83d\\ude4f`, session: done, needsLLM: false, bookingComplete: true };\n      }\n      if (/change|nahi|no|wrong/i.test(lower)) {\n        return { reply: 'Koi baat nahi! Aapka naam phir se bata dijiye?', session: { state: 'ask_name' }, needsLLM: false, bookingComplete: false };\n      }\n      return { reply: 'Confirm karne ke liye *Yes* type karein, ya details badalne ke liye *change*.', session: s, needsLLM: false, bookingComplete: false };\n    }\n    default:\n      return { reply: menu, session: { state: 'menu' }, needsLLM: false, bookingComplete: false };\n  }\n}\n\nconst store = $getWorkflowStaticData('global');\nstore.sessions = store.sessions || {};\nconst session = store.sessions[from] || {};\nconst res = handleMessage(session, text);\nstore.sessions[from] = res.session;\n\nconst ownerAlertText = res.bookingComplete\n  ? `\\ud83d\\udd14 *New booking request*\\n\\ud83d\\udc64 ${res.session.name}\\n\\ud83d\\udcde ${from}\\n\\ud83e\\uddb7 ${res.session.treatment}\\n\\ud83d\\uddd3 ${res.session.slot}\\nReply to patient to confirm the slot.`\n  : '';\n\nreturn [{ json: { from, text, reply: res.reply, needsLLM: res.needsLLM, bookingComplete: res.bookingComplete, ownerAlertText, ownerNumber: CLINIC.ownerNotifyNumber } }];"
+      },
+      "id": "b2000001-0000-4000-8000-000000000004",
+      "name": "Booking Engine (code, free)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-440, 120]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.needsLLM }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000005",
+      "name": "Needs LLM?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-200, 120]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $env.GEMINI_API_KEY }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `You are the WhatsApp receptionist for PearlCare Dental Clinic (Mon-Sat 10am-8pm, Sunday closed; services: cleaning, RCT, braces, whitening, implants, kids dentistry). Answer the patient's question in warm Hinglish, max 2 sentences, then remind them to type 1 to book an appointment. Never diagnose; for pain say we will try to see them same day. No preamble.\\n\\nPatient: ${$json.text}` }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 150 } }) }}",
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000006",
+      "name": "Gemini FAQ Fallback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [20, 20]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Booking Engine (code, free)').first().json;\nconst llmText = $input.first().json.candidates?.[0]?.content?.parts?.[0]?.text || 'Iske liye hamari team aapko call karegi \\ud83d\\ude42 Appointment ke liye *1* type karein.';\nreturn [{ json: { ...prev, reply: llmText.trim() } }];"
+      },
+      "id": "b2000001-0000-4000-8000-000000000007",
+      "name": "Compose FAQ Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 20]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.WA_PHONE_NUMBER_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.WA_ACCESS_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.from, type: 'text', text: { body: $json.reply } }) }}",
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000008",
+      "name": "Send Reply to Patient",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 120]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Booking Engine (code, free)').first().json.bookingComplete }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000009",
+      "name": "Booking Complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 120]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.WA_PHONE_NUMBER_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.WA_ACCESS_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('Booking Engine (code, free)').first().json.ownerNumber, type: 'text', text: { body: $('Booking Engine (code, free)').first().json.ownerAlertText } }) }}",
+        "options": {}
+      },
+      "id": "b2000001-0000-4000-8000-000000000010",
+      "name": "Notify Clinic Owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 20]
+    }
+  ],
+  "connections": {
+    "Meta Verify (GET)": {
+      "main": [[{ "node": "Echo hub.challenge", "type": "main", "index": 0 }]]
+    },
+    "WhatsApp Message In (POST)": {
+      "main": [[{ "node": "Booking Engine (code, free)", "type": "main", "index": 0 }]]
+    },
+    "Booking Engine (code, free)": {
+      "main": [[{ "node": "Needs LLM?", "type": "main", "index": 0 }]]
+    },
+    "Needs LLM?": {
+      "main": [
+        [{ "node": "Gemini FAQ Fallback", "type": "main", "index": 0 }],
+        [{ "node": "Send Reply to Patient", "type": "main", "index": 0 }]
+      ]
+    },
+    "Gemini FAQ Fallback": {
+      "main": [[{ "node": "Compose FAQ Reply", "type": "main", "index": 0 }]]
+    },
+    "Compose FAQ Reply": {
+      "main": [[{ "node": "Send Reply to Patient", "type": "main", "index": 0 }]]
+    },
+    "Send Reply to Patient": {
+      "main": [[{ "node": "Booking Complete?", "type": "main", "index": 0 }]]
+    },
+    "Booking Complete?": {
+      "main": [
+        [{ "node": "Notify Clinic Owner", "type": "main", "index": 0 }],
+        []
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata" },
+  "pinData": {}
+}

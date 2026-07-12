@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import FAQList from '@/components/ai/FAQList'
 import CTASection from '@/components/home/CTASection'
-import { INDUSTRIES, getIndustry, AI_SERVICES, GROWTH_BUNDLE, TODO_PAYPAL_LINK } from '@/lib/ai-systems'
+import { INDUSTRIES, getIndustry, AI_SERVICES, GROWTH_BUNDLE } from '@/lib/ai-systems'
+import PaymentButtons from '@/components/ui/PaymentButtons'
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ industry: i.slug }))
@@ -196,13 +197,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
                   >
                     See the full system <ArrowRight size={14} />
                   </Link>
-                  {/* TODO_PAYPAL_LINK: replace with real PayPal URL */}
-                  <a
-                    href={TODO_PAYPAL_LINK}
-                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] bg-[#FFC439] hover:bg-[#f0b72e] text-[#003087]"
-                  >
-                    Pay {GROWTH_BUNDLE.deposit} Deposit via PayPal
-                  </a>
+                  <PaymentButtons deposit={GROWTH_BUNDLE.deposit} note={`${GROWTH_BUNDLE.name} deposit`} variant="inline" />
                 </div>
               </div>
               <ul className="space-y-3">

@@ -6,7 +6,8 @@ import BundleComparison from '@/components/ai/BundleComparison'
 import AuditForm from '@/components/ai/AuditForm'
 import FAQList from '@/components/ai/FAQList'
 import CTASection from '@/components/home/CTASection'
-import { AI_SERVICES, AI_POSITIONING, GEO_ADDON, GROWTH_BUNDLE, TODO_PAYPAL_LINK } from '@/lib/ai-systems'
+import { AI_SERVICES, AI_POSITIONING, GEO_ADDON, GROWTH_BUNDLE } from '@/lib/ai-systems'
+import PaymentButtons from '@/components/ui/PaymentButtons'
 
 export const metadata: Metadata = {
   title: 'AI Systems for Small Business | Done-For-You at Fixed Prices | SwiftSite Studio',
@@ -164,13 +165,7 @@ export default function AISystemsPage() {
               >
                 Start With a Free Call →
               </Link>
-              {/* TODO_PAYPAL_LINK: replace with the real PayPal deposit URL for the Growth System */}
-              <a
-                href={TODO_PAYPAL_LINK}
-                className="block text-center py-3 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] bg-[#FFC439] hover:bg-[#f0b72e] text-[#003087]"
-              >
-                Pay {GROWTH_BUNDLE.deposit} Deposit via PayPal
-              </a>
+              <PaymentButtons deposit={GROWTH_BUNDLE.deposit} note={`${GROWTH_BUNDLE.name} deposit`} />
             </div>
           </div>
         </div>

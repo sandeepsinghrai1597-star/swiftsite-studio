@@ -1,7 +1,163 @@
 'use client'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, Zap, Star } from 'lucide-react'
+import { ArrowRight, Zap, ShieldCheck, Clock } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
+
+/**
+ * Animated aurora backdrop — pure CSS/motion, no external asset. Drifting colour
+ * fields plus a cursor-follow glow give the hero living motion even with no video
+ * file present. If /public/hero-bg.mp4 exists, ScrubVideo layers on top of this.
+ */
+function AuroraBackground() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+
+  useEffect(() => {
+    if (reduced) return
+    const el = ref.current
+    const section = el?.closest('section')
+    if (!el || !section) return
+    const onMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect()
+      el.style.setProperty('--gx', `${e.clientX - rect.left}px`)
+      el.style.setProperty('--gy', `${e.clientY - rect.top}px`)
+    }
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => window.removeEventListener('mousemove', onMove)
+  }, [reduced])
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden
+      className="absolute inset-0 overflow-hidden pointer-events-none"
+      style={{ '--gx': '50%', '--gy': '30%' } as CSSProperties}
+    >
+      <motion.div
+        className="absolute top-[-20%] left-[-10%] w-[55vw] h-[55vw] rounded-full blur-[130px]"
+        style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.30), transparent 70%)' }}
+        animate={reduced ? undefined : { x: ['0%', '18%', '0%'], y: ['0%', '12%', '0%'] }}
+        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute bottom-[-25%] right-[-10%] w-[50vw] h-[50vw] rounded-full blur-[130px]"
+        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.24), transparent 70%)' }}
+        animate={reduced ? undefined : { x: ['0%', '-16%', '0%'], y: ['0%', '-10%', '0%'] }}
+        transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute top-[28%] right-[18%] w-[35vw] h-[35vw] rounded-full blur-[120px]"
+        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.20), transparent 70%)' }}
+        animate={reduced ? undefined : { x: ['0%', '-12%', '0%'], y: ['0%', '14%', '0%'] }}
+        transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      {/* Cursor-follow glow */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(500px circle at var(--gx) var(--gy), rgba(96,165,250,0.10), transparent 60%)',
+        }}
+      />
+    </div>
+  )
+}
+
+/**
+ * Background video that scrubs to scroll + cursor position instead of playing on
+ * its own. Scroll down / move the cursor right → seeks forward; scroll up / move
+ * left → rewinds. The target time is eased each frame for a smooth, cinematic feel.
+ *
+ * Drop a clip at /public/hero-bg.mp4 (see note in chat). Short (~10–20s), 720p,
+ * H.264 with frequent keyframes scrubs the smoothest.
+ */
+function ScrubVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const scrollFrac = useRef(0)
+  const mouseFrac = useRef(0)
+  const currentFrac = useRef(0)
+  const reduced = useReducedMotion()
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    const section = video?.closest('section')
+    if (!video || !section) return
+
+    const onScroll = () => {
+      const rect = section.getBoundingClientRect()
+      const span = rect.height + window.innerHeight
+      scrollFrac.current = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span))
+    }
+    const onMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect()
+      mouseFrac.current = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width))
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('mousemove', onMove, { passive: true })
+
+    let raf = 0
+    const tick = () => {
+      const v = videoRef.current
+      if (v && v.duration) {
+        // Scroll drives most of the timeline; cursor nudges it for interactivity.
+        const target = scrollFrac.current * 0.7 + mouseFrac.current * 0.3
+        currentFrac.current = reduced
+          ? target
+          : currentFrac.current + (target - currentFrac.current) * 0.1
+        const t = currentFrac.current * v.duration
+        if (Math.abs(v.currentTime - t) > 0.01) {
+          try {
+            v.currentTime = t
+          } catch {
+            /* seek not ready yet */
+          }
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('mousemove', onMove)
+    }
+  }, [reduced])
+
+  return (
+    <div aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none">
+      <video
+        ref={videoRef}
+        src="/hero-bg.mp4"
+        poster="/hero-bg.jpg"
+        muted
+        playsInline
+        preload="auto"
+        onLoadedData={() => setReady(true)}
+        className="h-full w-full object-cover"
+        style={{ opacity: ready ? 0.5 : 0, transition: 'opacity 0.9s ease' }}
+      />
+      {/* Readability overlays — only when a real video is playing */}
+      {ready && (
+        <>
+          <div className="absolute inset-0 bg-[#020817]/70" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, #020817 0%, rgba(2,8,23,0.45) 48%, rgba(2,8,23,0.8) 100%)',
+            }}
+          />
+        </>
+      )}
+    </div>
+  )
+}
 
 function DashboardMockup() {
   return (
@@ -26,7 +182,7 @@ function DashboardMockup() {
           </div>
           <div className="flex-1 bg-[#0d1117] border border-white/[0.08] rounded-md px-3 py-1 flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-[#10b981]" />
-            <span className="text-white/30 text-xs">profix-plumbing.com</span>
+            <span className="text-white/30 text-xs">yourbusiness.com</span>
           </div>
         </div>
 
@@ -105,8 +261,8 @@ function DashboardMockup() {
         transition={{ delay: 1.3, duration: 0.6 }}
         className="absolute -bottom-5 -left-6 bg-[#161b22] border border-white/10 rounded-2xl px-4 py-3 shadow-xl z-20 min-w-[160px]"
       >
-        <p className="text-white/40 text-[10px] uppercase tracking-widest mb-1">New leads this week</p>
-        <p className="text-white font-black text-xl">+23 <span className="text-[#10B981] text-sm font-semibold">↑ 68%</span></p>
+        <p className="text-white/40 text-[10px] uppercase tracking-widest mb-1">Never miss a lead</p>
+        <p className="text-white font-black text-xl">24/7 <span className="text-[#10B981] text-sm font-semibold">capture</span></p>
         <div className="flex gap-1 mt-2">
           {[40, 55, 35, 70, 50, 80, 65].map((h, i) => (
             <div key={i} className="flex-1 rounded-sm bg-[#2563EB]" style={{ height: h / 8 + 4 }} />
@@ -120,6 +276,12 @@ function DashboardMockup() {
 export default function HeroV2() {
   return (
     <section className="relative bg-[#020817] min-h-screen flex items-center overflow-hidden pt-16">
+      {/* Animated aurora backdrop (always on) */}
+      <AuroraBackground />
+
+      {/* Scroll + cursor scrubbed background video (only visible if hero-bg.mp4 exists) */}
+      <ScrubVideo />
+
       {/* Grid texture */}
       <div className="absolute inset-0"
         style={{
@@ -166,20 +328,21 @@ export default function HeroV2() {
             </Link>
           </div>
 
-          {/* Mini social proof */}
-          <div className="flex items-center gap-6">
-            <div className="flex -space-x-2">
-              {['#2563EB', '#06B6D4', '#10B981', '#8B5CF6'].map((c, i) => (
-                <div key={i} className="w-8 h-8 rounded-full border-2 border-[#020817] flex items-center justify-center text-xs font-bold text-white" style={{ background: c }}>
-                  {['M', 'S', 'J', 'L'][i]}
-                </div>
-              ))}
-            </div>
-            <div>
-              <div className="flex gap-0.5 mb-0.5">
-                {[...Array(5)].map((_, i) => <Star key={i} size={12} fill="#FBBF24" className="text-[#FBBF24]" />)}
+          {/* Honest founder-backed trust — no invented numbers */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full border border-white/15 bg-gradient-to-br from-[#2563EB] to-[#06B6D4] flex items-center justify-center text-sm font-black text-white shrink-0">
+                SR
               </div>
-              <p className="text-white/40 text-xs">50+ businesses launched this year</p>
+              <div>
+                <p className="text-white/80 text-sm font-bold leading-tight">Built personally by Sandeep</p>
+                <p className="text-white/40 text-xs flex items-center gap-1"><Clock size={11} /> Founder replies — usually within an hour</p>
+              </div>
+            </div>
+            <div className="hidden sm:block h-8 w-px bg-white/10" />
+            <div className="flex items-center gap-2 text-white/60 text-xs font-semibold">
+              <ShieldCheck size={15} className="text-[#10B981]" />
+              You approve before you pay · redo-it-free
             </div>
           </div>
         </motion.div>

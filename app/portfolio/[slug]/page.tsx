@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { projects, getProject } from '@/lib/projects'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, Clock, Package, MapPin, Star, Check } from 'lucide-react'
+import { ArrowLeft, Clock, Package, MapPin, Check } from 'lucide-react'
 import BrowserMockup from '@/components/portfolio/BrowserMockup'
 import WebsiteMockup from '@/components/portfolio/WebsiteMockup'
 import CTABanner from '@/components/home/CTABanner'
@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = getProject(slug)
   if (!project) return {}
   return {
-    title: `${project.title} — Portfolio | SwiftSite Studio`,
-    description: `See how SwiftSite Studio built a professional website for ${project.title} in ${project.location}. Delivered in ${project.delivery} using the ${project.package}.`,
+    title: `${project.title} — Concept Build | SwiftSite Studio`,
+    description: `A concept website build by SwiftSite Studio for a ${project.type.toLowerCase()} business — showing the ${project.package} design style and a typical ~${project.delivery} build.`,
     openGraph: {
-      title: `${project.title} — Portfolio | SwiftSite Studio`,
+      title: `${project.title} — Concept Build | SwiftSite Studio`,
       description: project.description,
       url: `https://swiftsitestudio.com/portfolio/${slug}`,
     },
@@ -47,12 +47,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-3 mb-4">
             <span className="bg-[#2563EB]/20 text-[#06B6D4] text-xs font-bold px-3 py-1 rounded-full">{project.type}</span>
+            <span className="bg-[#F59E0B]/15 text-[#FBBF24] text-xs font-bold px-3 py-1 rounded-full">Concept build</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-3">{project.title}</h1>
           <div className="flex flex-wrap gap-6 text-white/50 text-sm">
             <span className="flex items-center gap-1.5"><MapPin size={14} />{project.location}</span>
             <span className="flex items-center gap-1.5"><Package size={14} />{project.package}</span>
-            <span className="flex items-center gap-1.5"><Clock size={14} />Delivered in {project.delivery}</span>
+            <span className="flex items-center gap-1.5"><Clock size={14} />~{project.delivery} build</span>
           </div>
         </div>
       </section>
@@ -78,19 +79,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <p className="text-[#64748B] leading-relaxed">{project.description}</p>
               </div>
 
-              {/* Results */}
-              <div>
-                <p className="text-xs text-[#2563EB] font-bold uppercase tracking-widest mb-4">Results</p>
-                <div className="grid grid-cols-3 gap-3">
-                  {project.results.map((r) => (
-                    <div key={r.label} className="bg-[#F1F5F9] rounded-xl p-4 text-center">
-                      <div className="text-2xl font-black text-[#0A0F2C]">{r.value}</div>
-                      <div className="text-[#64748B] text-xs mt-1 leading-tight">{r.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               {/* Services built */}
               <div>
                 <p className="text-xs text-[#2563EB] font-bold uppercase tracking-widest mb-3">What Was Built</p>
@@ -111,25 +99,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </ul>
               </div>
 
-              {/* Testimonial */}
+              {/* Honest concept-build note (replaces fabricated testimonial) */}
               <div className="bg-[#0A0F2C] rounded-2xl p-6">
-                <div className="flex gap-0.5 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="#FBBF24" className="text-[#FBBF24]" />
-                  ))}
-                </div>
-                <p className="text-white/80 italic text-sm leading-relaxed mb-4">"{project.testimonial.quote}"</p>
-                <div>
-                  <p className="text-white font-bold text-sm">{project.testimonial.name}</p>
-                  <p className="text-white/50 text-xs">{project.testimonial.role}</p>
-                </div>
+                <p className="text-[#FBBF24] text-xs font-bold uppercase tracking-widest mb-2">Concept build</p>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  This is an original design we built to show our range for {project.type.toLowerCase()} — not a past client.
+                  Your site would be designed from scratch for your business, brand, and goals.
+                </p>
               </div>
 
               <Link
                 href="/contact"
                 className="block text-center bg-[#2563EB] hover:bg-[#1d4ed8] text-white px-6 py-4 rounded-xl font-bold transition-all hover:scale-[1.02]"
               >
-                Get a Similar Website →
+                Get a Site Like This →
               </Link>
             </div>
           </div>

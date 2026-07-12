@@ -6,9 +6,10 @@
 // with a real PayPal payment URL before these offers go live.
 export const TODO_PAYPAL_LINK = 'TODO_PAYPAL_LINK'
 
-// TODO_DEMO_PHONE: replace with the real demo line once the voice agent
-// demo number exists.
-export const DEMO_PHONE_PLACEHOLDER = '+1 (555) 012-3456'
+// Voice-agent demo line. Set NEXT_PUBLIC_DEMO_PHONE to the real number once the
+// voice agent is deployed; until then the placeholder shows as "coming soon".
+export const DEMO_PHONE_PLACEHOLDER = process.env.NEXT_PUBLIC_DEMO_PHONE || '+1 (555) 012-3456'
+export const DEMO_PHONE_IS_LIVE = Boolean(process.env.NEXT_PUBLIC_DEMO_PHONE)
 
 export const AI_POSITIONING = {
   tagline:
