@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Package, MapPin, Check } from 'lucide-react'
 import BrowserMockup from '@/components/portfolio/BrowserMockup'
 import WebsiteMockup from '@/components/portfolio/WebsiteMockup'
 import CTABanner from '@/components/home/CTABanner'
+import { absoluteUrl } from '@/lib/seo'
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }))
@@ -21,8 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${project.title} — Concept Build | SwiftSite Studio`,
       description: project.description,
-      url: `https://swiftsitestudio.com/portfolio/${slug}`,
+      url: absoluteUrl(`/portfolio/${slug}`),
     },
+    alternates: { canonical: absoluteUrl(`/portfolio/${slug}`) },
   }
 }
 

@@ -9,7 +9,7 @@ export default function BrowserMockup({ children }: { children: React.ReactNode 
           <div className="w-3 h-3 rounded-full bg-green-400" />
         </div>
         <div className="flex-1 bg-white border border-gray-200 rounded-md px-3 py-1 text-xs text-gray-400 max-w-xs">
-          swiftsitestudio.com/client-site
+          yourbusiness.com — concept preview
         </div>
       </div>
       <div className="overflow-hidden">{children}</div>

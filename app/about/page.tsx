@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { Zap, Shield, Heart, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import CTASection from '@/components/home/CTASection'
+import FoundingOffer from '@/components/home/FoundingOffer'
 import FounderPhoto from '@/components/about/FounderPhoto'
+import { absoluteUrl } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'About SwiftSite Studio | Affordable Web Design for Small Business in US & Canada',
@@ -10,9 +12,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About SwiftSite Studio | Affordable Web Design for Small Business',
     description: 'A lean studio building affordable, professional websites for small businesses in the US and Canada.',
-    url: 'https://swiftsitestudio.com/about',
+    url: absoluteUrl('/about'),
   },
-  alternates: { canonical: 'https://swiftsitestudio.com/about' },
+  alternates: { canonical: absoluteUrl('/about') },
 }
 
 const values = [
@@ -21,10 +23,13 @@ const values = [
   { icon: Heart, title: 'Transparency', desc: 'Clear pricing. Clear timelines. No surprise invoices — ever.', color: '#10B981' },
 ]
 
+// Honest facts about how we work — no invented client counts or satisfaction
+// percentages (we're a new studio; the memory of getting burned by fake proof
+// is exactly what our customers have).
 const stats = [
-  { value: '50+', label: 'Sites Launched' },
   { value: '3–5', label: 'Days to Delivery' },
-  { value: '100%', label: 'Satisfaction Rate' },
+  { value: '$299', label: 'Fixed Pricing From' },
+  { value: '50/50', label: 'Pay Half Upfront, Half on Delivery' },
   { value: '$0', label: 'Hidden Fees' },
 ]
 
@@ -127,6 +132,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Founding-client offer (moved from homepage) */}
+      <FoundingOffer />
 
       <CTASection />
     </main>

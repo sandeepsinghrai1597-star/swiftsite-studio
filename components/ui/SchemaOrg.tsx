@@ -1,21 +1,32 @@
 import { SITE_CONFIG } from '@/lib/config'
+import { absoluteUrl } from '@/lib/seo'
 
+// Site-wide JSON-LD. Everything here is verifiably true: real packages, real
+// prices, real founder. No aggregateRating / review markup until there are
+// real reviews to back it — fabricated ratings violate Google's structured
+// data policy and the studio's own honesty positioning.
 export default function SchemaOrg() {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'ProfessionalService',
-        '@id': 'https://swiftsitestudio.com/#business',
-        name: 'SwiftSite Studio',
-        url: 'https://swiftsitestudio.com',
-        logo: 'https://swiftsitestudio.com/og-image.png',
-        image: 'https://swiftsitestudio.com/og-image.png',
+        '@id': absoluteUrl('/#business'),
+        name: SITE_CONFIG.siteName,
+        url: SITE_CONFIG.siteUrl,
+        logo: absoluteUrl('/opengraph-image'),
+        image: absoluteUrl('/opengraph-image'),
         email: SITE_CONFIG.email,
         description: 'Affordable web design for small businesses across the US and Canada. Fixed pricing from $299. Delivered in 3–5 days.',
         priceRange: '$299 – $999',
         currenciesAccepted: 'USD, CAD',
         paymentAccepted: 'PayPal, Wise',
+        founder: {
+          '@type': 'Person',
+          name: 'Sandeep Singh Rai',
+          jobTitle: 'Founder & Lead Designer',
+          sameAs: [SITE_CONFIG.linkedinUrl],
+        },
         areaServed: [
           { '@type': 'Country', name: 'United States' },
           { '@type': 'Country', name: 'Canada' },
@@ -31,12 +42,12 @@ export default function SchemaOrg() {
                 '@type': 'Product',
                 name: 'Starter Landing Page',
                 description: '1-page landing site with contact form, Google Maps, basic SEO, and 1 revision round. Delivered in 3–5 days.',
-                brand: { '@type': 'Brand', name: 'SwiftSite Studio' },
+                brand: { '@type': 'Brand', name: SITE_CONFIG.siteName },
               },
               price: '299',
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
-              url: 'https://swiftsitestudio.com/services',
+              url: absoluteUrl('/services'),
             },
             {
               '@type': 'Offer',
@@ -44,12 +55,12 @@ export default function SchemaOrg() {
                 '@type': 'Product',
                 name: 'Business Website',
                 description: '5 custom pages, mobile-first design, SEO setup, sitemap, contact form, Google Analytics, and 2 revision rounds. Delivered in 3–5 days.',
-                brand: { '@type': 'Brand', name: 'SwiftSite Studio' },
+                brand: { '@type': 'Brand', name: SITE_CONFIG.siteName },
               },
               price: '599',
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
-              url: 'https://swiftsitestudio.com/services',
+              url: absoluteUrl('/services'),
             },
             {
               '@type': 'Offer',
@@ -57,38 +68,24 @@ export default function SchemaOrg() {
                 '@type': 'Product',
                 name: 'Premium SEO Website',
                 description: 'Full business site with professional copywriting, complete SEO optimisation, Google Search Console setup, blog, and priority 2–3 day delivery.',
-                brand: { '@type': 'Brand', name: 'SwiftSite Studio' },
+                brand: { '@type': 'Brand', name: SITE_CONFIG.siteName },
               },
               price: '999',
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
-              url: 'https://swiftsitestudio.com/services',
+              url: absoluteUrl('/services'),
             },
           ],
         },
-        sameAs: [
-          'https://www.linkedin.com/in/sandeep-singh-bba278327/',
-        ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '5',
-          reviewCount: '50',
-          bestRating: '5',
-          worstRating: '1',
-        },
+        sameAs: [SITE_CONFIG.linkedinUrl],
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://swiftsitestudio.com/#website',
-        url: 'https://swiftsitestudio.com',
-        name: 'SwiftSite Studio',
+        '@id': absoluteUrl('/#website'),
+        url: SITE_CONFIG.siteUrl,
+        name: SITE_CONFIG.siteName,
         description: 'Professional web design for small businesses. Fixed pricing from $299.',
-        publisher: { '@id': 'https://swiftsitestudio.com/#business' },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: 'https://swiftsitestudio.com/?s={search_term_string}',
-          'query-input': 'required name=search_term_string',
-        },
+        publisher: { '@id': absoluteUrl('/#business') },
       },
       {
         '@type': 'FAQPage',
@@ -106,7 +103,7 @@ export default function SchemaOrg() {
           {
             '@type': 'Question',
             name: 'Do you build websites for businesses in the US and Canada?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes. We work remotely with clients across the US and Canada every day.' },
+            acceptedAnswer: { '@type': 'Answer', text: 'Yes. We work remotely with clients across the US and Canada.' },
           },
           {
             '@type': 'Question',

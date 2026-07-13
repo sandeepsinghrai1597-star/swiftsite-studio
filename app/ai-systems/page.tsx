@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import DemoStrip from '@/components/ai/DemoStrip'
+import FrontDeskEngine from '@/components/home/FrontDeskEngine'
+import IntegrationsWall from '@/components/home/IntegrationsWall'
 import BundleComparison from '@/components/ai/BundleComparison'
 import AuditForm from '@/components/ai/AuditForm'
 import FAQList from '@/components/ai/FAQList'
 import CTASection from '@/components/home/CTASection'
 import { AI_SERVICES, AI_POSITIONING, GEO_ADDON, GROWTH_BUNDLE } from '@/lib/ai-systems'
-import PaymentButtons from '@/components/ui/PaymentButtons'
+import { absoluteUrl } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'AI Systems for Small Business | Done-For-You at Fixed Prices | SwiftSite Studio',
@@ -17,9 +19,9 @@ export const metadata: Metadata = {
     title: 'AI Systems for Small Business | Done-For-You | SwiftSite Studio',
     description:
       'One specialist builds your whole AI system — chat, phone, and follow-up — for the price of software alone. Fixed price, live in days.',
-    url: 'https://swiftsitestudio.com/ai-systems',
+    url: absoluteUrl('/ai-systems'),
   },
-  alternates: { canonical: 'https://swiftsitestudio.com/ai-systems' },
+  alternates: { canonical: absoluteUrl('/ai-systems') },
 }
 
 const faqs = [
@@ -59,10 +61,10 @@ function AISystemsSchema() {
     '@graph': [
       {
         '@type': 'Service',
-        '@id': 'https://swiftsitestudio.com/ai-systems#service',
+        '@id': absoluteUrl('/ai-systems#service'),
         name: 'Done-For-You AI Systems for Small Business',
         serviceType: 'AI Automation Services',
-        provider: { '@id': 'https://swiftsitestudio.com/#business' },
+        provider: { '@id': absoluteUrl('/#business') },
         areaServed: [
           { '@type': 'Country', name: 'United States' },
           { '@type': 'Country', name: 'Canada' },
@@ -73,11 +75,11 @@ function AISystemsSchema() {
           '@type': 'OfferCatalog',
           name: 'AI Systems',
           itemListElement: [
-            { '@type': 'Offer', name: 'AI Chat Agent', price: '400', priceCurrency: 'USD', url: 'https://swiftsitestudio.com/ai-systems/chat-agent' },
-            { '@type': 'Offer', name: 'AI Voice Receptionist', price: '500', priceCurrency: 'USD', url: 'https://swiftsitestudio.com/ai-systems/voice-receptionist' },
-            { '@type': 'Offer', name: 'Lead Rescue Automation', price: '300', priceCurrency: 'USD', url: 'https://swiftsitestudio.com/ai-systems/lead-automation' },
-            { '@type': 'Offer', name: 'AI Search Visibility (GEO) Add-on', price: '199', priceCurrency: 'USD', url: 'https://swiftsitestudio.com/ai-systems#ai-search' },
-            { '@type': 'Offer', name: 'The Growth System Bundle', price: '1499', priceCurrency: 'USD', url: 'https://swiftsitestudio.com/ai-systems' },
+            { '@type': 'Offer', name: 'AI Chat Agent', price: '400', priceCurrency: 'USD', url: absoluteUrl('/ai-systems/chat-agent') },
+            { '@type': 'Offer', name: 'AI Voice Receptionist', price: '500', priceCurrency: 'USD', url: absoluteUrl('/ai-systems/voice-receptionist') },
+            { '@type': 'Offer', name: 'Lead Rescue Automation', price: '300', priceCurrency: 'USD', url: absoluteUrl('/ai-systems/lead-automation') },
+            { '@type': 'Offer', name: 'AI Search Visibility (GEO) Add-on', price: '199', priceCurrency: 'USD', url: absoluteUrl('/ai-systems#ai-search') },
+            { '@type': 'Offer', name: 'The Growth System Bundle', price: '1499', priceCurrency: 'USD', url: absoluteUrl('/ai-systems') },
           ],
         },
       },
@@ -165,7 +167,9 @@ export default function AISystemsPage() {
               >
                 Start With a Free Call →
               </Link>
-              <PaymentButtons deposit={GROWTH_BUNDLE.deposit} note={`${GROWTH_BUNDLE.name} deposit`} />
+              <p className="text-center text-white/25 text-xs">
+                {GROWTH_BUNDLE.deposit} deposit to begin — after we agree on scope, not before.
+              </p>
             </div>
           </div>
         </div>
@@ -225,6 +229,12 @@ export default function AISystemsPage() {
           <DemoStrip />
         </div>
       </section>
+
+      {/* Engine room — the systems that run SwiftSite itself (moved from homepage) */}
+      <FrontDeskEngine />
+
+      {/* Integrations (moved from homepage) */}
+      <IntegrationsWall />
 
       {/* GEO add-on */}
       <section id="ai-search" className="pb-24 scroll-mt-24">

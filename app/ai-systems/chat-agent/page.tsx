@@ -5,7 +5,7 @@ import DemoStrip from '@/components/ai/DemoStrip'
 import FAQList from '@/components/ai/FAQList'
 import CTASection from '@/components/home/CTASection'
 import { AI_SERVICES } from '@/lib/ai-systems'
-import PaymentButtons from '@/components/ui/PaymentButtons'
+import { absoluteUrl } from '@/lib/seo'
 
 const service = AI_SERVICES.find((s) => s.slug === 'chat-agent')!
 const ACCENT = '#2563EB'
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     title: 'AI Chat Agent — Done-For-You | SwiftSite Studio',
     description:
       'Your website answers questions, captures leads, and books appointments around the clock — trained on your business, maintained for you, at a fixed price.',
-    url: 'https://swiftsitestudio.com/ai-systems/chat-agent',
+    url: absoluteUrl('/ai-systems/chat-agent'),
   },
-  alternates: { canonical: 'https://swiftsitestudio.com/ai-systems/chat-agent' },
+  alternates: { canonical: absoluteUrl('/ai-systems/chat-agent') },
 }
 
 const faqs = [
@@ -56,10 +56,10 @@ function ChatAgentSchema() {
     '@graph': [
       {
         '@type': 'Service',
-        '@id': 'https://swiftsitestudio.com/ai-systems/chat-agent#service',
+        '@id': absoluteUrl('/ai-systems/chat-agent#service'),
         name: 'AI Chat Agent for Small Business',
         serviceType: 'AI Chatbot Setup and Management',
-        provider: { '@id': 'https://swiftsitestudio.com/#business' },
+        provider: { '@id': absoluteUrl('/#business') },
         areaServed: [
           { '@type': 'Country', name: 'United States' },
           { '@type': 'Country', name: 'Canada' },
@@ -71,7 +71,7 @@ function ChatAgentSchema() {
           name: 'AI Chat Agent Setup',
           price: '400',
           priceCurrency: 'USD',
-          url: 'https://swiftsitestudio.com/ai-systems/chat-agent',
+          url: absoluteUrl('/ai-systems/chat-agent'),
         },
       },
       {
@@ -286,10 +286,16 @@ export default function ChatAgentPage() {
                 </li>
               ))}
             </ul>
-            <PaymentButtons deposit={service.deposit} note={`${service.name} deposit`} />
-            <Link href="/contact" className="block text-center text-white/50 hover:text-white text-sm font-semibold transition-colors py-2">
-              Or start with a free call &rarr;
+            <Link
+              href="/contact"
+              className="block text-center py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.03] bg-[#2563EB] text-white"
+              style={{ boxShadow: '0 4px 24px rgba(37,99,235,0.25)' }}
+            >
+              Start With a Free Call &rarr;
             </Link>
+            <p className="text-center text-white/25 text-xs mt-3">
+              {service.deposit} deposit to begin — after we agree on scope, not before.
+            </p>
           </div>
         </div>
       </section>

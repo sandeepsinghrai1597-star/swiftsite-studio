@@ -24,7 +24,7 @@ function PlumbingMockup({ p }: { p: Project }) {
             {p.tagline}
           </div>
           <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '12px', lineHeight: 1.6, marginBottom: '20px' }}>
-            Houston's trusted plumbing experts. Licensed, insured, and ready when you need us most.
+            Houston&rsquo;s trusted plumbing experts. Licensed, insured, and ready when you need us most.
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
             <div style={{ background: p.colors.accent, color: '#fff', fontSize: '12px', fontWeight: 700, padding: '10px 20px', borderRadius: '8px', boxShadow: `0 0 24px ${p.colors.accent}40` }}>Get Free Quote</div>
@@ -82,7 +82,7 @@ function SalonMockup({ p }: { p: Project }) {
 
         {/* Hero — centered editorial */}
         <div style={{ position: 'relative', textAlign: 'center', padding: '40px 40px 32px' }}>
-          <div style={{ color: p.colors.accent, fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '14px', opacity: 0.8 }}>Toronto's Premier Salon</div>
+          <div style={{ color: p.colors.accent, fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '14px', opacity: 0.8 }}>Toronto&rsquo;s Premier Salon</div>
           <div style={{ color: '#fff', fontSize: '32px', fontWeight: 900, lineHeight: 1.05, letterSpacing: '-1px', marginBottom: '14px' }}>
             Where Beauty<br /><span style={{ color: p.colors.accent }}>Meets Precision</span>
           </div>
@@ -253,7 +253,7 @@ function RealtyMockup({ p }: { p: Project }) {
       <div style={{ padding: '36px 28px 24px', background: `linear-gradient(160deg, ${p.colors.bg} 0%, #060e18 100%)`, position: 'relative' }}>
         <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '50%', background: `radial-gradient(ellipse at right center, ${p.colors.accent}10 0%, transparent 70%)` }} />
         <div style={{ position: 'relative' }}>
-          <div style={{ color: p.colors.accent, fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '14px' }}>Vancouver's Trusted Agency</div>
+          <div style={{ color: p.colors.accent, fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '14px' }}>Vancouver&rsquo;s Trusted Agency</div>
           <div style={{ color: '#fff', fontSize: '26px', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: '12px' }}>
             Your Home.<br />Your Investment.<br /><span style={{ color: p.colors.accent }}>Our Expertise.</span>
           </div>
@@ -317,7 +317,7 @@ function HVACMockup({ p }: { p: Project }) {
             {p.tagline}
           </div>
           <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '12px', lineHeight: 1.7, marginBottom: '20px' }}>
-            Austin's most trusted HVAC company. Fast response, licensed technicians, upfront pricing.
+            Austin&rsquo;s most trusted HVAC company. Fast response, licensed technicians, upfront pricing.
           </div>
           <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
             <div style={{ background: p.colors.accent, color: '#fff', fontSize: '12px', fontWeight: 700, padding: '10px 20px', borderRadius: '8px', boxShadow: `0 0 24px ${p.colors.accent}40` }}>Get Free Estimate</div>

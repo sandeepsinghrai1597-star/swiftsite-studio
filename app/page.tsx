@@ -3,21 +3,17 @@ import Marquee from '@/components/home/Marquee'
 import BentoFeatures from '@/components/home/BentoFeatures'
 import PerformanceProof from '@/components/home/PerformanceProof'
 import AISystemsSection from '@/components/ai/AISystemsSection'
-import FrontDeskEngine from '@/components/home/FrontDeskEngine'
-import IntegrationsWall from '@/components/home/IntegrationsWall'
-import CaseStudies from '@/components/home/CaseStudies'
-import PortfolioPreview from '@/components/home/PortfolioPreview'
-import DeliveryTimeline from '@/components/home/DeliveryTimeline'
 import PricingPanels from '@/components/home/PricingPanels'
-import ComparisonTable from '@/components/home/ComparisonTable'
-import AddonsMatrix from '@/components/home/AddonsMatrix'
-import GuaranteeTrust from '@/components/home/GuaranteeTrust'
-import FoundingOffer from '@/components/home/FoundingOffer'
 import FounderNote from '@/components/home/FounderNote'
 import FAQ from '@/components/home/FAQ'
 import CTASection from '@/components/home/CTASection'
-import SeoSection from '@/components/home/SeoSection'
 
+// Consolidated homepage: one hero, one "why us", one proof section, one AI
+// teaser (links out to /ai-systems), one pricing section, one founder/trust
+// section, one FAQ, one final CTA. The deep content that used to stack here
+// lives on its dedicated pages now — engine-room detail + integrations on
+// /ai-systems, delivery timeline + comparison + add-ons + guarantees on
+// /services, example builds on /portfolio, founding offer on /about.
 export default function Home() {
   return (
     <main>
@@ -26,19 +22,9 @@ export default function Home() {
       <BentoFeatures />
       <PerformanceProof />
       <AISystemsSection />
-      <FrontDeskEngine />
-      <IntegrationsWall />
-      <CaseStudies />
-      <PortfolioPreview />
-      <DeliveryTimeline />
       <PricingPanels />
-      <ComparisonTable />
-      <AddonsMatrix />
-      <GuaranteeTrust />
-      <FoundingOffer />
       <FounderNote />
       <FAQ />
-      <SeoSection />
       <CTASection />
     </main>
   )

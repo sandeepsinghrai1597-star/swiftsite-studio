@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { projects } from '@/lib/projects'
 import { ArrowRight } from 'lucide-react'
+import CaseStudies from '@/components/home/CaseStudies'
 import CTASection from '@/components/home/CTASection'
 
 const filters = ['All', 'Restaurants', 'Contractors', 'Salons', 'Coaches', 'Real Estate']
@@ -114,6 +115,9 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      {/* Example-build walkthroughs (moved from homepage) */}
+      <CaseStudies />
 
       <CTASection />
     </main>

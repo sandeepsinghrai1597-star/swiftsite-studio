@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import PricingPanels from '@/components/home/PricingPanels'
+import DeliveryTimeline from '@/components/home/DeliveryTimeline'
 import ComparisonTable from '@/components/home/ComparisonTable'
 import AddonsMatrix from '@/components/home/AddonsMatrix'
+import GuaranteeTrust from '@/components/home/GuaranteeTrust'
 import CTASection from '@/components/home/CTASection'
-import { Check } from 'lucide-react'
+import { absoluteUrl } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Affordable Web Design for Small Business | Pricing From $299 | SwiftSite Studio',
@@ -11,9 +13,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Affordable Web Design for Small Business | From $299 | SwiftSite Studio',
     description: 'Fixed-price web design packages from $299. Delivered in 3–5 days. Serving small businesses across the US and Canada.',
-    url: 'https://swiftsitestudio.com/services',
+    url: absoluteUrl('/services'),
   },
-  alternates: { canonical: 'https://swiftsitestudio.com/services' },
+  alternates: { canonical: absoluteUrl('/services') },
 }
 
 const promises = [
@@ -60,11 +62,17 @@ export default function ServicesPage() {
       {/* Pricing */}
       <PricingPanels />
 
+      {/* Day-by-day delivery timeline (moved from homepage) */}
+      <DeliveryTimeline />
+
       {/* Comparison */}
       <ComparisonTable />
 
       {/* Add-ons */}
       <AddonsMatrix />
+
+      {/* Ownership & guarantee trust (moved from homepage) */}
+      <GuaranteeTrust />
 
       {/* CTA */}
       <CTASection />

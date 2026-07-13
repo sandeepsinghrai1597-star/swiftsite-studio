@@ -2,7 +2,6 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Sparkles, ArrowRight, Check } from 'lucide-react'
-import { SITE_CONFIG } from '@/lib/config'
 
 // Honest urgency for a brand-new studio: real capacity-based scarcity (a few
 // builds at a time) plus a fair founding-client value exchange. No fabricated
@@ -71,15 +70,13 @@ export default function FoundingOffer() {
           </div>
 
           <Link
-            href={SITE_CONFIG.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
             className="group inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-[#1d4ed8] text-white px-8 py-4 rounded-xl font-bold text-base transition-all hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]"
           >
             Claim a founding spot
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </Link>
-          <p className="text-white/30 text-xs mt-4">No deposit to book the call · you approve the design before you pay a cent</p>
+          <p className="text-white/30 text-xs mt-4">No deposit to inquire · you approve the design before you pay a cent</p>
         </motion.div>
       </div>
     </section>

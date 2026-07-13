@@ -28,9 +28,8 @@ export default function CalendlyButton({ label = 'Book a Free Call', className =
 
   const openCalendly = (e: React.MouseEvent) => {
     e.preventDefault()
-    if (typeof window !== 'undefined' && (window as any).Calendly) {
-      ;(window as any).Calendly.initPopupWidget({ url: SITE_CONFIG.calendlyUrl })
-    }
+    const calendly = (window as Window & { Calendly?: { initPopupWidget: (opts: { url: string }) => void } }).Calendly
+    calendly?.initPopupWidget({ url: SITE_CONFIG.calendlyUrl })
   }
 
   return (

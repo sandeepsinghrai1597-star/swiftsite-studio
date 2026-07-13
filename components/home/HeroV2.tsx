@@ -215,9 +215,9 @@ function DashboardMockup() {
             </div>
           </div>
 
-          {/* Stats bar */}
+          {/* Capability bar — product promises, not invented client results */}
           <div className="mx-5 mb-5 rounded-xl bg-white/[0.04] border border-white/[0.06] px-4 py-3 grid grid-cols-3 gap-4">
-            {['23 Calls', '4 Days', '5★'].map((s, i) => (
+            {['24/7 Leads', '3–5 Days', 'SEO Ready'].map((s, i) => (
               <div key={i} className="text-center">
                 <div className="text-white/80 font-bold text-sm">{s}</div>
                 <div className="h-1.5 w-full rounded-full bg-white/10 mt-1.5" />
@@ -251,7 +251,7 @@ function DashboardMockup() {
         className="absolute -top-4 -right-4 bg-[#10B981] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 z-20"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-        LIVE IN 4 DAYS
+        LIVE IN 3–5 DAYS
       </motion.div>
 
       {/* Floating card — Revenue */}
@@ -323,7 +323,7 @@ export default function HeroV2() {
               href="/contact"
               className="group inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-[#1d4ed8] text-white px-7 py-4 rounded-xl font-bold text-base transition-all hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] min-h-[52px]"
             >
-              Claim Your Spot
+              Get a Free Quote
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

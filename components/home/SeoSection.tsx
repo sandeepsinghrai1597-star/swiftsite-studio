@@ -8,7 +8,7 @@ export default function SeoSection() {
               Affordable Web Design for Small Business in the US & Canada
             </h2>
             <p className="text-white/40 text-sm leading-relaxed mb-4">
-              SwiftSite Studio specialises in affordable web design for small business owners who need a professional online presence without the agency price tag. Whether you're a contractor in Texas, a salon owner in Toronto, or a coach in Vancouver — we build websites that look great, load fast, and actually bring in customers.
+              SwiftSite Studio specialises in affordable web design for small business owners who need a professional online presence without the agency price tag. Whether you&rsquo;re a contractor in Texas, a salon owner in Toronto, or a coach in Vancouver — we build websites that look great, load fast, and actually bring in customers.
             </p>
             <p className="text-white/40 text-sm leading-relaxed">
               Our fixed-price packages start at just $299 for a landing page and go up to $999 for a full SEO-optimised business website with professional copywriting. Every site is mobile-first, delivered in 3–5 days, and built to rank on Google from day one.

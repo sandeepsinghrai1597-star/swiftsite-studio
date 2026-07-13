@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 // Wix/GoDaddy sell "fast sites" but ship bloated builders. Lighthouse-style gauges make
-// the speed claim concrete and verifiable — a proof pattern none of the SMB agencies use.
-// TODO: verify these scores against a real client build before deploy (run Lighthouse, screenshot for receipts).
+// the speed claim concrete and verifiable. Framed honestly as the standard every build
+// is tested against before handoff — not as averaged client results (there are none yet).
 const scores = [
   { label: 'Performance', value: 97 },
   { label: 'Accessibility', value: 100 },
@@ -69,10 +69,10 @@ export default function PerformanceProof() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
           <div>
-            <p className="text-[#10B981] text-xs font-bold uppercase tracking-[0.2em] mb-3">Proof, Not Promises</p>
+            <p className="text-[#10B981] text-xs font-bold uppercase tracking-[0.2em] mb-3">The Standard We Build To</p>
             <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-5">
-              Sites that score like this.<br />
-              <span className="bg-gradient-to-r from-[#10B981] to-[#06B6D4] bg-clip-text text-transparent">Every single time.</span>
+              Every build is tested<br />
+              <span className="bg-gradient-to-r from-[#10B981] to-[#06B6D4] bg-clip-text text-transparent">against these scores.</span>
             </h2>
             <p className="text-white/40 text-lg leading-relaxed mb-8">
               Google measures every website with Lighthouse — speed, accessibility, and SEO health. Template builders and bloated themes fail it. We build to pass it, because your ranking and your ad costs depend on it.
@@ -101,7 +101,7 @@ export default function PerformanceProof() {
               <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-              <span className="ml-3 text-white/30 text-xs font-mono">Lighthouse report — yourbusiness.com</span>
+              <span className="ml-3 text-white/30 text-xs font-mono">Lighthouse targets — every SwiftSite build</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {scores.map((s, i) => (
@@ -109,7 +109,8 @@ export default function PerformanceProof() {
               ))}
             </div>
             <p className="text-center text-white/25 text-xs mt-8">
-              Typical scores for a SwiftSite build. Test any site free at pagespeed.web.dev — including ours.
+              The pass bar every site must clear before handoff — not averaged client stats.
+              Test any site free at pagespeed.web.dev, including this one.
             </p>
           </motion.div>
 

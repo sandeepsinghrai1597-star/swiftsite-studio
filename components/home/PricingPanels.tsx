@@ -2,11 +2,13 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
-import { buildUpiLink } from '@/lib/payments'
 
+// CRO: one conversion action per card — the quote flow. Deposit payment links
+// are deliberately NOT here; they live on /thank-you after an inquiry
+// (see lib/payments.ts), so visitors talk to us before paying.
 type Plan = {
   name: string; price: string; tagline: string; cta: string
-  popular: boolean; accent: string; paypal: string; deposit: string; features: string[]
+  popular: boolean; accent: string; features: string[]
 }
 
 const plans: Plan[] = [
@@ -14,11 +16,9 @@ const plans: Plan[] = [
     name: 'Starter',
     price: '$299',
     tagline: 'Launch your presence fast.',
-    cta: 'Start Small →',
+    cta: 'Get a Free Quote →',
     popular: false,
     accent: '#06B6D4',
-    paypal: 'https://www.paypal.com/ncp/payment/Q8YBL7LZHR944',
-    deposit: '$149.50',
     features: [
       '1-page landing site',
       'Fully responsive',
@@ -33,11 +33,9 @@ const plans: Plan[] = [
     name: 'Business',
     price: '$599',
     tagline: 'Everything your business needs online.',
-    cta: 'Grow Fast →',
+    cta: 'Get a Free Quote →',
     popular: true,
     accent: '#2563EB',
-    paypal: 'https://www.paypal.com/ncp/payment/4LHMKJJZRSY6C',
-    deposit: '$299.50',
     features: [
       '5 custom pages',
       'Mobile-first design',
@@ -53,11 +51,9 @@ const plans: Plan[] = [
     name: 'Premium',
     price: '$999',
     tagline: 'Built to rank, built to convert.',
-    cta: 'Dominate →',
+    cta: 'Get a Free Quote →',
     popular: false,
     accent: '#8B5CF6',
-    paypal: 'https://www.paypal.com/ncp/payment/746BRPCWGQZEA',
-    deposit: '$499.50',
     features: [
       'Everything in Business',
       'Professional copywriting',
@@ -81,9 +77,7 @@ export default function PricingPanels() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
-          {plans.map((plan, i) => {
-            const upi = buildUpiLink(`${plan.name} deposit`)
-            return (
+          {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
               initial={{ opacity: 0, y: 30 }}
@@ -131,7 +125,7 @@ export default function PricingPanels() {
 
                 <Link
                   href="/contact"
-                  className="block text-center py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.03] mb-3"
+                  className="block text-center py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.03]"
                   style={plan.popular
                     ? { background: plan.accent, color: '#fff', boxShadow: `0 4px 24px ${plan.accent}40` }
                     : { border: `1px solid ${plan.accent}40`, color: plan.accent, background: 'transparent' }
@@ -139,28 +133,12 @@ export default function PricingPanels() {
                 >
                   {plan.cta}
                 </Link>
-
-                <a
-                  href={plan.paypal}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-center py-3 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] bg-[#FFC439] hover:bg-[#f0b72e] text-[#003087]"
-                >
-                  Pay {plan.deposit} Deposit via PayPal
-                </a>
-
-                {upi && (
-                  <a
-                    href={upi}
-                    className="block text-center py-3 mt-3 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] border border-white/15 hover:border-white/30 text-white/80 hover:text-white hover:bg-white/5"
-                  >
-                    Pay via UPI · India
-                  </a>
-                )}
+                <p className="text-center text-white/25 text-xs mt-3">
+                  50% deposit to start · pay after we agree on scope
+                </p>
               </div>
             </motion.div>
-            )
-          })}
+          ))}
         </div>
 
         <p className="text-center text-white/30 text-sm mt-8">

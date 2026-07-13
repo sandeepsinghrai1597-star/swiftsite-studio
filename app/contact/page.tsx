@@ -3,6 +3,7 @@ import ContactForm from '@/components/contact/ContactForm'
 import CalendlyEmbed from '@/components/ui/CalendlyEmbed'
 import { Mail, Clock, Shield, MessageSquare } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/config'
+import { absoluteUrl } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Get a Free Quote | SwiftSite Studio',
@@ -10,8 +11,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Get a Free Quote | SwiftSite Studio',
     description: "Tell us about your business. We'll get back to you within 24 hours.",
-    url: 'https://swiftsitestudio.com/contact',
+    url: absoluteUrl('/contact'),
   },
+  alternates: { canonical: absoluteUrl('/contact') },
 }
 
 const trust = [

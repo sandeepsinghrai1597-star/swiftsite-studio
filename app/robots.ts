@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
+import { SITE_CONFIG } from '@/lib/config'
 
-const BASE = 'https://swiftsite-studio.vercel.app'
+const BASE = SITE_CONFIG.siteUrl
 
 export default function robots(): MetadataRoute.Robots {
   return {

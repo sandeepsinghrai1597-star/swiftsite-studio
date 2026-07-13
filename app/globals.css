@@ -8,3 +8,17 @@ body {
   font-family: var(--font-inter), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ElevenLabs voice-agent widget (appended to <body> as <elevenlabs-convai>).
+   Keep it below the fixed navbar (z-50) and clear of card CTAs; on phones the
+   bubble sat on top of pricing buttons, so it is hidden below 640px — the
+   primary mobile conversion path is the contact form, not the voice agent. */
+elevenlabs-convai {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 40;
+}
+@media (max-width: 639px) {
+  elevenlabs-convai { display: none; }
+}

@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import FAQList from '@/components/ai/FAQList'
 import CTASection from '@/components/home/CTASection'
 import { INDUSTRIES, getIndustry, AI_SERVICES, GROWTH_BUNDLE } from '@/lib/ai-systems'
-import PaymentButtons from '@/components/ui/PaymentButtons'
+import { absoluteUrl } from '@/lib/seo'
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ industry: i.slug }))
@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ industry:
     openGraph: {
       title,
       description: industry.pain,
-      url: `https://swiftsitestudio.com/for/${industry.slug}`,
+      url: absoluteUrl(`/for/${industry.slug}`),
     },
-    alternates: { canonical: `https://swiftsitestudio.com/for/${industry.slug}` },
+    alternates: { canonical: absoluteUrl(`/for/${industry.slug}`) },
   }
 }
 
@@ -35,16 +35,16 @@ function IndustrySchema({ industry }: { industry: NonNullable<ReturnType<typeof 
     '@graph': [
       {
         '@type': 'Service',
-        '@id': `https://swiftsitestudio.com/for/${industry.slug}#service`,
+        '@id': absoluteUrl(`/for/${industry.slug}#service`),
         name: `AI Systems for ${industry.label}`,
         serviceType: 'AI Automation Services',
-        provider: { '@id': 'https://swiftsitestudio.com/#business' },
+        provider: { '@id': absoluteUrl('/#business') },
         areaServed: [
           { '@type': 'Country', name: 'United States' },
           { '@type': 'Country', name: 'Canada' },
         ],
         description: industry.pain,
-        url: `https://swiftsitestudio.com/for/${industry.slug}`,
+        url: absoluteUrl(`/for/${industry.slug}`),
       },
       {
         '@type': 'FAQPage',
@@ -192,12 +192,17 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
                 <p className="text-white/40 text-base mb-6">{GROWTH_BUNDLE.tagline}</p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
-                    href="/ai-systems"
+                    href="/contact"
                     className="inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-[#1d4ed8] text-white px-6 py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.03]"
                   >
-                    See the full system <ArrowRight size={14} />
+                    Get My System Built <ArrowRight size={14} />
                   </Link>
-                  <PaymentButtons deposit={GROWTH_BUNDLE.deposit} note={`${GROWTH_BUNDLE.name} deposit`} variant="inline" />
+                  <Link
+                    href="/ai-systems"
+                    className="inline-flex items-center justify-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white px-6 py-3.5 rounded-xl font-semibold text-sm transition-all hover:bg-white/5"
+                  >
+                    See the full system
+                  </Link>
                 </div>
               </div>
               <ul className="space-y-3">
